@@ -1,0 +1,270 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILENT PROTOCOL - Operação Oculta</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#ff003c',
+                            darkRed: '#990024',
+                            glow: '#ff3366',
+                            bgBlack: '#050505',
+                            cardBg: '#0d0d0d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            background-image:
+                radial-gradient(circle at 50% 12%, rgba(255, 0, 60, 0.15) 0%, rgba(5, 5, 5, 1) 50%),
+                radial-gradient(circle at 50% 80%, rgba(255, 0, 60, 0.08) 0%, rgba(5, 5, 5, 1) 60%);
+            background-attachment: fixed;
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.2) 50%);
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        .neon-text-red {
+            text-shadow: 0 0 8px rgba(255,0,60,0.8), 0 0 20px rgba(255,0,60,0.4);
+        }
+
+        .box-glow-red {
+            box-shadow: 0 0 15px rgba(255,0,60,0.25);
+            border: 1px solid rgba(255,0,60,0.3);
+        }
+
+        .box-glow-premium {
+            box-shadow: 0 0 25px rgba(255,0,60,0.4);
+            border: 1px solid rgba(255,0,60,0.6);
+        }
+
+        @keyframes pulseGlow {
+            0%,100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px rgba(255,0,60,0.6);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 25px rgba(255,0,60,0.9);
+            }
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0,1,0,1);
+        }
+
+        .faq-answer.open {
+            max-height: 1000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="text-gray-100 antialiased font-sans">
+
+<div class="scanlines"></div>
+
+<header class="sticky top-0 z-50 py-2 px-4 text-center border-b border-brand-red/20 bg-black/90 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono tracking-wider">
+
+        <div class="flex items-center gap-2 text-brand-red">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-red"></span>
+            </span>
+            <span class="uppercase">TRANSMISSÃO CRIPTOGRAFADA ATIVA</span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-brand-red/10 px-3 py-1 rounded border border-brand-red/30">
+            <span class="text-white/70">Acesso Expira em:</span>
+            <span id="countdown-header" class="text-brand-red font-bold neon-text-red">09:59</span>
+        </div>
+
+    </div>
+</header>
+
+<section class="relative pt-12 pb-16 px-4 max-w-4xl mx-auto text-center">
+
+    <div class="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 px-3.5 py-1.5 rounded-full text-xs font-mono text-zinc-400 mb-6 uppercase tracking-widest">
+        <i class="fa-solid fa-shield-halved text-brand-red"></i>
+        Acesso Restrito ao Sistema
+    </div>
+
+    <h1 class="font-mono text-3xl sm:text-5xl font-black tracking-tight text-white mb-1 uppercase">
+        SILENT <span class="text-brand-red neon-text-red">PROTOCOL</span>
+    </h1>
+
+    <p class="text-xs font-mono text-zinc-500 tracking-wider uppercase mb-8">
+        by <span class="text-zinc-300">silent_protocoll</span>
+    </p>
+
+    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4 max-w-3xl mx-auto">
+        O método silencioso que transforma Instagram e TikTok em uma máquina de vendas sem precisar aparecer.
+    </h2>
+
+    <p class="text-zinc-400 text-sm sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        Aprenda o protocolo usado para gerar vendas usando apenas celular, conteúdo estratégico e automações psicológicas.
+    </p>
+
+    <div class="max-w-md mx-auto mb-6">
+        <a href="https://pay.kiwify.com.br/c2I7ErT"
+           class="animate-pulse-glow inline-flex w-full items-center justify-center gap-3 bg-brand-red hover:bg-brand-darkRed text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-md transition duration-200 uppercase tracking-wider shadow-[0_0_20px_rgba(255,0,60,0.5)]">
+
+            <i class="fa-solid fa-unlock-keyhole text-xl"></i>
+            LIBERAR ACESSO AGORA
+        </a>
+    </div>
+
+</section>
+
+<section id="oferta" class="py-16 px-4 bg-black relative">
+    <div class="max-w-md mx-auto text-center">
+        <div class="bg-zinc-950 border-2 border-brand-red rounded-xl p-8 box-glow-premium relative">
+
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-red text-white font-mono text-[10px] font-bold tracking-widest px-4 py-1.5 rounded-full uppercase">
+                OFERTA TEMPORÁRIA RESTRITA
+            </div>
+
+            <h3 class="font-mono text-xl text-white tracking-widest mt-4 mb-2">
+                SILENT PROTOCOL
+            </h3>
+
+            <div class="bg-brand-red/10 border border-brand-red/20 py-2.5 px-4 rounded mb-6 font-mono text-xs">
+                <span class="text-zinc-400 block mb-1">Essa condição expira em:</span>
+                <span id="countdown-offer" class="text-brand-red text-lg font-bold tracking-wider neon-text-red">09:59</span>
+            </div>
+
+            <div class="mb-6">
+                <span class="text-sm text-zinc-500 line-through">De R$ 197,00</span>
+
+                <div class="text-white font-extrabold text-4xl sm:text-5xl my-1">
+                    R$ 47,00
+                </div>
+
+                <span class="text-xs text-brand-red font-mono block">
+                    Pagamento único • Sem mensalidades
+                </span>
+            </div>
+
+            <a href="https://pay.kiwify.com.br/c2I7ErT"
+               class="inline-flex w-full items-center justify-center gap-2 bg-brand-red hover:bg-brand-darkRed text-white font-black text-lg py-4 px-6 rounded-md transition duration-200 uppercase tracking-widest shadow-[0_0_20px_rgba(255,0,60,0.6)] mb-4">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+                QUERO ACESSAR O MÉTODO
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<script>
+const COUNTDOWN_TIME = 10 * 60;
+const STORAGE_KEY = 'silent_protocol_timer';
+
+function startTimer() {
+
+    let timeLeft;
+
+    const savedTime = localStorage.getItem(STORAGE_KEY);
+    const now = Math.floor(Date.now() / 1000);
+
+    if (savedTime) {
+
+        const targetTime = parseInt(savedTime, 10);
+        timeLeft = targetTime - now;
+
+        if (timeLeft <= 0) {
+            timeLeft = COUNTDOWN_TIME;
+            localStorage.setItem(
+                STORAGE_KEY,
+                (now + COUNTDOWN_TIME).toString()
+            );
+        }
+
+    } else {
+
+        timeLeft = COUNTDOWN_TIME;
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            (now + COUNTDOWN_TIME).toString()
+        );
+    }
+
+    function updateDisplay() {
+
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+
+        const formattedTime =
+        `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+
+        document.getElementById('countdown-header').textContent = formattedTime;
+        document.getElementById('countdown-offer').textContent = formattedTime;
+
+        if (timeLeft <= 0) {
+
+            timeLeft = COUNTDOWN_TIME;
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                (Math.floor(Date.now() / 1000) + COUNTDOWN_TIME).toString()
+            );
+
+        } else {
+            timeLeft--;
+        }
+    }
+
+    updateDisplay();
+    setInterval(updateDisplay, 1000);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    startTimer();
+});
+</script>
+
+</body>
+</html>
+```
